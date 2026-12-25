@@ -1,0 +1,40 @@
+==================================================
+FILE: 1291546.html
+TITLE: 霸王别姬
+YEAR: 1993
+DIRECTOR: 陈凯歌
+RATING: 9.6
+TAGS: ['剧情', '爱情', '同性']
+SUMMARY LENGTH: 226
+REVIEWS: 5
+==================================================
+FILE: 1291561.html
+TITLE: 千与千寻 千と千尋の神隠し
+YEAR: 2001
+DIRECTOR: 宫崎骏
+RATING: 9.4
+TAGS: ['剧情', '动画', '奇幻']
+SUMMARY LENGTH: 342
+REVIEWS: 5
+==================================================
+FILE: 1292052.html
+TITLE: 肖申克的救赎 The Shawshank Redemption
+YEAR: 1994
+DIRECTOR: 弗兰克·德拉邦特
+RATING: 9.7
+TAGS: ['剧情', '犯罪']
+SUMMARY LENGTH: 383
+REVIEWS: 5
+==================================================
+FILE: 1292722.html
+TITLE: 泰坦尼克号 Titanic
+YEAR: 1997
+DIRECTOR: 詹姆斯·卡梅隆
+RATING: 9.5
+TAGS: ['剧情', '爱情', '灾难']
+SUMMARY LENGTH: 312
+REVIEWS: 5
+==================================================
+TOTAL MOVIES: 4
+TOTAL REVIEWS: 20
+SAVED: /home/hwx/NewDouban/data/movies.json

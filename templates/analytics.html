@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="section-heading">
+    <span class="eyebrow">DATA INTELLIGENCE / 01</span>
+    <h1>数据洞察中心</h1>
+    <p>基于 PostgreSQL 实时聚合的电影社区分析</p>
+</div>
+
+<div class="metric-grid">
+{% for key,label in [
+    ('movies','收录电影'),
+    ('tags','电影类型'),
+    ('ratings','评分记录'),
+    ('reviews','电影短评'),
+    ('users','注册用户'),
+    ('collections','收藏清单'),
+    ('follows','关注关系'),
+    ('likes','点赞记录')
+] %}
+<div class="metric">
+    <small>{{ label }}</small>
+    <strong>{{ totals[key] }}</strong>
+    <span>PostgreSQL · 实时统计</span>
+</div>
+{% endfor %}
+</div>
+
+<div class="dashboard-grid">
+<section class="panel">
+    <h2>电影类型分布</h2>
+    {% set maximum = genres|map(attribute='count')|max|default(1) %}
+    {% for g in genres %}
+    <div class="chart-row">
+        <span>{{ g.name }}</span>
+        <div class="chart-track">
+            <div class="chart-bar"
+                 style="width:{{ g.count / (maximum or 1) * 100 }}%">
+            </div>
+        </div>
+        <strong>{{ g.count }}</strong>
+    </div>
+    {% endfor %}
+    <small>统计电影与标签的多对多关联次数。</small>
+</section>
+
+<section class="panel">
+    <h2>五星评分分布</h2>
+    {% for r in ratings %}
+    <div class="chart-row">
+        <span>{{ r.star }} 星</span>
+        <div class="chart-track">
+            <div class="chart-bar gold"
+                 style="width:{{ r.count / (totals.ratings or 1) * 100 }}%">
+            </div>
+        </div>
+        <strong>{{ r.count }}</strong>
+    </div>
+    {% endfor %}
+    <small>包含导入的示例评分及注册用户评分。</small>
+</section>
+
+<section class="panel">
+    <h2>电影上映年份</h2>
+    {% set maximum = years|map(attribute='count')|max|default(1) %}
+    {% for y in years %}
+    <div class="chart-row">
+        <span>{{ y.release_year }}</span>
+        <div class="chart-track">
+            <div class="chart-bar"
+                 style="width:{{ y.count / (maximum or 1) * 100 }}%">
+            </div>
+        </div>
+        <strong>{{ y.count }}</strong>
+    </div>
+    {% endfor %}
+</section>
+
+<section class="panel">
+    <h2>电影评分对比</h2>
+    {% for m in movies %}
+    <p><a href="/movie/{{ m.movie_id }}">{{ m.title }}</a></p>
+    <div class="chart-row">
+        <span>均分</span>
+        <div class="chart-track">
+            <div class="chart-bar gold"
+                 style="width:{{ m.average_rating / 5 * 100 }}%">
+            </div>
+        </div>
+        <strong>{{ m.average_rating }}</strong>
+    </div>
+    {% endfor %}
+</section>
+</div>
+
+<div class="panel">
+    <h2>数据库技术说明</h2>
+    <p>通过 JOIN、GROUP BY、COUNT、聚合视图和
+       generate_series 实现动态统计。</p>
+    <p>评分新增、修改或删除后，重新访问本页即可获得最新结果。</p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+SKIP: 字段不完整 肖申克的救赎
+SKIP: 字段不完整 霸王别姬
+SKIP: 字段不完整 泰坦尼克号
+SKIP: 字段不完整 阿甘正传
+SKIP: 字段不完整 千与千寻
+SKIP: 字段不完整 星际穿越
+SKIP: 字段不完整 美丽人生
+SKIP: 字段不完整 这个杀手不太冷
+SKIP: 字段不完整 盗梦空间
+STOP: 429 Client Error: Too Many Requests for url: https://sec.douban.com/c?r=https%3A%2F%2Fmovie.douban.com%2Fsubject%2F1292064%2F&_s=cfd4024c6b87cfa9ea264fa22842ea4420a1b20c535ccd1adfdc822443bddfb2&a=1
+Traceback (most recent call last):
+  File "/home/hwx/NewDouban/crawler/crawl.py", line 167, in <module>
+    main()
+    ~~~~^^
+  File "/home/hwx/NewDouban/crawler/crawl.py", line 153, in main
+    raise RuntimeError("没有成功采集完整电影数据")
+RuntimeError: 没有成功采集完整电影数据

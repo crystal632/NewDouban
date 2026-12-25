@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ collection.name }}</h1>
+<p>{{ collection.description }}</p>
+<p>创建者：{{ collection.nickname }}</p>
+
+{% if session.get('user_id') == collection.user_id %}
+<div class="panel">
+<form method="post" action="/collection/{{ collection.id }}/manage"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<input type="hidden" name="action" value="add">
+<select name="movie_id">
+{% for m in movies %}
+<option value="{{ m.id }}">{{ m.title }}</option>
+{% endfor %}
+</select>
+<input name="recommendation" placeholder="推荐理由">
+<button>添加电影</button>
+</form>
+</div>
+{% endif %}
+
+{% for item in items %}
+<div class="panel">
+<h3><a href="/movie/{{ item.movie_id }}">{{ item.title }}</a></h3>
+<p>{{ item.recommendation }}</p>
+
+{% if session.get('user_id') == collection.user_id %}
+<form method="post" action="/collection/{{ collection.id }}/manage"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<input type="hidden" name="action" value="remove">
+<input type="hidden" name="movie_id" value="{{ item.movie_id }}">
+<button>移除电影</button>
+</form>
+{% endif %}
+</div>
+{% endfor %}
+
+{% if session.get('user_id') == collection.user_id %}
+<form method="post" action="/collection/{{ collection.id }}/manage"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<input type="hidden" name="action" value="delete">
+<button>删除整个清单</button>
+</form>
+{% endif %}
+{% endblock %}

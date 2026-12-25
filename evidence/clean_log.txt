@@ -1,0 +1,4 @@
+原始电影数量: 4
+清洗后电影数量: 4
+短评数量: 20
+输出文件: /home/hwx/NewDouban/data/movies_clean.json

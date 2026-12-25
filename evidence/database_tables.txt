@@ -1,0 +1,16 @@
+                List of tables
+ Schema |       Name       | Type  |   Owner   
+--------+------------------+-------+-----------
+ public | collection_items | table | newdouban
+ public | collections      | table | newdouban
+ public | follows          | table | newdouban
+ public | movie_tags       | table | newdouban
+ public | movies           | table | newdouban
+ public | ratings          | table | newdouban
+ public | review_likes     | table | newdouban
+ public | reviews          | table | newdouban
+ public | tags             | table | newdouban
+ public | users            | table | newdouban
+ public | watch_status     | table | newdouban
+(11 rows)
+

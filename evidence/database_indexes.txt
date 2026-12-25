@@ -1,0 +1,37 @@
+                                       List of indexes
+ Schema |                    Name                     | Type  |   Owner   |      Table       
+--------+---------------------------------------------+-------+-----------+------------------
+ public | collection_items_collection_id_movie_id_key | index | newdouban | collection_items
+ public | collection_items_pkey                       | index | newdouban | collection_items
+ public | collections_pkey                            | index | newdouban | collections
+ public | collections_user_id_name_key                | index | newdouban | collections
+ public | follows_follower_id_following_id_key        | index | newdouban | follows
+ public | follows_pkey                                | index | newdouban | follows
+ public | idx_collection_items_movie                  | index | newdouban | collection_items
+ public | idx_follow_following                        | index | newdouban | follows
+ public | idx_likes_review                            | index | newdouban | review_likes
+ public | idx_movie_tags_tag                          | index | newdouban | movie_tags
+ public | idx_movies_title                            | index | newdouban | movies
+ public | idx_movies_year                             | index | newdouban | movies
+ public | idx_ratings_movie                           | index | newdouban | ratings
+ public | idx_ratings_user_time                       | index | newdouban | ratings
+ public | idx_reviews_movie                           | index | newdouban | reviews
+ public | idx_reviews_user_time                       | index | newdouban | reviews
+ public | idx_watch_movie                             | index | newdouban | watch_status
+ public | movie_tags_pkey                             | index | newdouban | movie_tags
+ public | movies_pkey                                 | index | newdouban | movies
+ public | movies_source_id_key                        | index | newdouban | movies
+ public | ratings_pkey                                | index | newdouban | ratings
+ public | ratings_user_id_movie_id_key                | index | newdouban | ratings
+ public | review_likes_pkey                           | index | newdouban | review_likes
+ public | review_likes_user_id_review_id_key          | index | newdouban | review_likes
+ public | reviews_pkey                                | index | newdouban | reviews
+ public | reviews_user_id_movie_id_key                | index | newdouban | reviews
+ public | tags_name_key                               | index | newdouban | tags
+ public | tags_pkey                                   | index | newdouban | tags
+ public | users_pkey                                  | index | newdouban | users
+ public | users_username_key                          | index | newdouban | users
+ public | watch_status_pkey                           | index | newdouban | watch_status
+ public | watch_status_user_id_movie_id_key           | index | newdouban | watch_status
+(32 rows)
+

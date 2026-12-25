@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <h1>发现值得观看的电影</h1>
+    <p>基于 PostgreSQL 的电影评分与兴趣社区</p>
+
+    <form method="get" class="search">
+        <input name="q" value="{{ q }}"
+               placeholder="搜索电影名称或导演">
+        <input type="hidden" name="tag"
+               value="{{ selected_tag }}">
+        <button>搜索</button>
+    </form>
+</section>
+
+<div class="tags">
+    <a href="/">全部</a>
+    {% for tag in tags %}
+        <a href="{{ url_for('index', tag=tag.name, q=q) }}">
+            {{ tag.name }}
+        </a>
+    {% endfor %}
+</div>
+
+<h2>电影列表 · {{ movies|length }} 部</h2>
+
+<div class="movie-grid">
+    {% for movie in movies %}
+    <article class="movie-card">
+        <div class="poster has-poster">
+            {% set poster_ids = {
+                '霸王别姬': '1291546',
+                '千与千寻': '1291561',
+                '肖申克的救赎': '1292052',
+                '泰坦尼克号': '1292722'
+            } %}
+            {% set name = movie.title.split(' ')[0] %}
+            {% set pid = movie.source_id or poster_ids.get(name) %}
+            {% if pid %}
+            <a href="{{ url_for('movie_detail', movie_id=movie.id) }}">
+                <img src="{{ url_for('static', filename='posters/' ~ pid ~ '.jpg') }}"
+                     alt="{{ movie.title }}"
+                     loading="eager">
+            </a>
+            {% else %}
+                <strong>{{ movie.title }}</strong>
+            {% endif %}
+        </div>
+        <h3>
+            <a href="{{ url_for('movie_detail', movie_id=movie.id) }}">
+                {{ movie.title }}
+            </a>
+        </h3>
+        <p>{{ movie.release_year }} · {{ movie.director }}</p>
+        <p class="rating">豆瓣评分 {{ movie.source_rating }}/10</p>
+        <p>站内评分 {{ movie.average_rating }}/5</p>
+        <p>{{ movie.rating_count }} 条评分</p>
+        <a class="button"
+           href="{{ url_for('movie_detail', movie_id=movie.id) }}">
+            查看详情
+        </a>
+    </article>
+    {% else %}
+        <p>没有找到符合条件的电影。</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

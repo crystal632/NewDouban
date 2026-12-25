@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+
+<article class="panel">
+    <h1>{{ movie.title }}</h1>
+    <p>上映年份：{{ movie.release_year }}</p>
+    <p>导演：{{ movie.director }}</p>
+
+    <div class="tags">
+        {% for tag in tags %}
+            <a href="{{ url_for('index', tag=tag.name) }}">
+                {{ tag.name }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <h2 class="rating">
+        豆瓣来源评分：{{ movie.source_rating }}/10
+    </h2>
+    <h2>站内评分：{{ movie.average_rating }}/5</h2>
+    <p>{{ movie.rating_count }} 人次评分</p>
+
+    <h3>评分分布</h3>
+    {% for star in range(5, 0, -1) %}
+        {% set count = movie['stars_' ~ star] %}
+        <div class="distribution">
+            <span>{{ star }} 星</span>
+            <progress value="{{ count }}"
+                      max="{{ movie.rating_count or 1 }}">
+            </progress>
+            <span>{{ count }} 人</span>
+        </div>
+    {% endfor %}
+
+    <h2>剧情简介</h2>
+    <p>{{ movie.summary }}</p>
+    <a href="{{ movie.source_url }}" rel="noopener noreferrer">
+        查看豆瓣原始页面
+    </a>
+</article>
+
+
+{% if session.get('user_id') %}
+<div class="panel">
+<h2>我的观影记录</h2>
+
+<form method="post" action="/movie/{{ movie.id }}/activity"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<select name="status">
+{% for value,label in [
+('want_to_watch','想看'),
+('watching','在看'),
+('watched','看过')] %}
+<option value="{{ value }}"
+{% if my_status and my_status.status == value %}selected{% endif %}>
+{{ label }}</option>
+{% endfor %}
+</select>
+<button name="action" value="status">保存状态</button>
+<button name="action" value="delete_status">清除状态</button>
+</form>
+
+<h2>我的评分</h2>
+<form method="post" action="/movie/{{ movie.id }}/activity"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<select name="rating">
+{% for n in range(1,6) %}
+<option value="{{ n }}"
+{% if my_rating and my_rating.rating == n %}selected{% endif %}>
+{{ n }} 星</option>
+{% endfor %}
+</select>
+<button name="action" value="rating">保存评分</button>
+<button name="action" value="delete_rating">删除评分</button>
+</form>
+
+<h2>我的短评</h2>
+<form method="post" action="/movie/{{ movie.id }}/activity"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<textarea name="content" maxlength="2000"
+rows="4" placeholder="分享你的观影感受">{{ my_review.content if my_review else '' }}</textarea>
+<br>
+<button name="action" value="review">发布或修改短评</button>
+<button name="action" value="delete_review">删除短评</button>
+</form>
+</div>
+{% else %}
+<div class="panel">
+<a href="/login">登录后即可评分、发布短评和参与互动</a>
+</div>
+{% endif %}
+
+<h2>电影短评（{{ reviews|length }}）</h2>
+
+{% for review in reviews %}
+    <article class="panel">
+        <strong>{{ review.nickname }}</strong>
+
+        {% if review.source_url %}
+            <small> · 公开来源导入</small>
+        {% endif %}
+
+        <p>{{ review.content }}</p>
+        
+<small>点赞 {{ review.like_count }}</small>
+{% if session.get('user_id') and session.get('user_id') != review.user_id %}
+<form method="post" action="/review/{{ review.id }}/like"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<button name="action" value="{{ 'unlike' if review.id in liked_ids else 'like' }}">
+{{ '取消点赞' if review.id in liked_ids else '点赞' }}
+</button>
+</form>
+{% endif %}
+
+    </article>
+{% endfor %}
+
+{% endblock %}

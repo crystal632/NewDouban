@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-card">
+    <h1>{{ '注册账号' if mode == 'register' else '登录新豆瓣' }}</h1>
+
+    <form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <label>用户名</label>
+        <input name="username" maxlength="50" required>
+
+        {% if mode == 'register' %}
+            <label>昵称</label>
+            <input name="nickname" maxlength="100" required>
+        {% endif %}
+
+        <label>密码</label>
+        <input type="password" name="password" required>
+
+        <button>
+            {{ '注册' if mode == 'register' else '登录' }}
+        </button>
+    </form>
+</div>
+
+{% endblock %}

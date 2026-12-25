@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>电影收藏清单</h1>
+
+{% if session.get('user_id') %}
+<div class="panel">
+<h2>创建我的清单</h2>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<input name="name" placeholder="清单名称" required maxlength="100">
+<input name="description" placeholder="清单简介">
+<button>创建</button>
+</form>
+</div>
+{% endif %}
+
+{% for c in collections %}
+<div class="panel">
+<h2><a href="/collection/{{ c.id }}">{{ c.name }}</a></h2>
+<p>{{ c.description }}</p>
+<p>创建者：{{ c.nickname }} · {{ c.movie_count }} 部电影</p>
+</div>
+{% else %}
+<p>暂无收藏清单。</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/hwx/NewDouban/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/hwx/NewDouban
+collecting ... collected 23 items
+
+tests/test_analytics.py::test_analytics_page PASSED                      [  4%]
+tests/test_analytics.py::test_recommend_cold_start PASSED                [  8%]
+tests/test_analytics.py::test_rating_distribution_consistency PASSED     [ 13%]
+tests/test_analytics.py::test_genre_statistics_consistency PASSED        [ 17%]
+tests/test_database.py::test_connection PASSED                           [ 21%]
+tests/test_database.py::test_tables PASSED                               [ 26%]
+tests/test_database.py::test_duplicate_rating PASSED                     [ 30%]
+tests/test_database.py::test_invalid_rating PASSED                       [ 34%]
+tests/test_database.py::test_duplicate_like PASSED                       [ 39%]
+tests/test_database.py::test_duplicate_follow PASSED                     [ 43%]
+tests/test_database.py::test_self_follow PASSED                          [ 47%]
+tests/test_database.py::test_rating_statistics PASSED                    [ 52%]
+tests/test_system.py::test_home_search_filter PASSED                     [ 56%]
+tests/test_system.py::test_movie_detail_and_ranking PASSED               [ 60%]
+tests/test_system.py::test_register_login_logout PASSED                  [ 65%]
+tests/test_system.py::test_rating_crud PASSED                            [ 69%]
+tests/test_system.py::test_review_crud PASSED                            [ 73%]
+tests/test_system.py::test_watch_status PASSED                           [ 78%]
+tests/test_system.py::test_review_like_unlike PASSED                     [ 82%]
+tests/test_system.py::test_collection_crud_and_permission PASSED         [ 86%]
+tests/test_system.py::test_follow_and_feed PASSED                        [ 91%]
+tests/test_system.py::test_csrf_and_login_required PASSED                [ 95%]
+tests/test_system.py::test_imported_accounts_disabled PASSED             [100%]
+
+============================== 23 passed in 2.89s ==============================

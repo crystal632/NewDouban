@@ -1,0 +1,122 @@
+===== EXPERIMENT 1: Movie keyword search =====
+                                              QUERY PLAN                                               
+-------------------------------------------------------------------------------------------------------
+ Seq Scan on movies  (cost=0.00..10.75 rows=1 width=1040) (actual time=0.065..0.079 rows=1.00 loops=1)
+   Filter: ((title)::text ~~* '%千与千寻%'::text)
+   Rows Removed by Filter: 3
+   Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=145
+ Planning Time: 2.868 ms
+ Execution Time: 0.186 ms
+(8 rows)
+
+===== EXPERIMENT 2: Multi-table tag filtering =====
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=4.51..23.57 rows=3 width=524) (actual time=0.068..0.096 rows=4.00 loops=1)
+   Buffers: shared hit=14 dirtied=1
+   ->  Nested Loop  (cost=4.37..23.02 rows=3 width=8) (actual time=0.056..0.058 rows=4.00 loops=1)
+         Buffers: shared hit=4
+         ->  Index Scan using tags_name_key on tags t  (cost=0.15..8.17 rows=1 width=8) (actual time=0.028..0.029 rows=1.00 loops=1)
+               Index Cond: ((name)::text = '剧情'::text)
+               Index Searches: 1
+               Buffers: shared hit=2
+         ->  Bitmap Heap Scan on movie_tags mt  (cost=4.22..14.76 rows=9 width=16) (actual time=0.026..0.026 rows=4.00 loops=1)
+               Recheck Cond: (tag_id = t.id)
+               Heap Blocks: exact=1
+               Buffers: shared hit=2
+               ->  Bitmap Index Scan on idx_movie_tags_tag  (cost=0.00..4.22 rows=9 width=0) (actual time=0.010..0.010 rows=4.00 loops=1)
+                     Index Cond: (tag_id = t.id)
+                     Index Searches: 1
+                     Buffers: shared hit=1
+   ->  Index Scan using movies_pkey on movies m  (cost=0.14..0.18 rows=1 width=524) (actual time=0.004..0.004 rows=1.00 loops=4)
+         Index Cond: (id = mt.movie_id)
+         Index Searches: 4
+         Buffers: shared hit=9
+ Planning:
+   Buffers: shared hit=186
+ Planning Time: 0.613 ms
+ Execution Time: 0.155 ms
+(24 rows)
+
+===== EXPERIMENT 3: Rating ranking =====
+                                                           QUERY PLAN                                                            
+---------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=76.43..76.58 rows=60 width=604) (actual time=0.233..0.241 rows=4.00 loops=1)
+   Sort Key: (COALESCE(round(avg(r.rating), 2), '0'::numeric)) DESC, (count(r.id)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=9
+   ->  HashAggregate  (cost=73.76..74.66 rows=60 width=604) (actual time=0.076..0.086 rows=4.00 loops=1)
+         Group Key: m.id
+         Batches: 1  Memory Usage: 32kB
+         Buffers: shared hit=3
+         ->  Hash Right Join  (cost=11.35..36.06 rows=1160 width=534) (actual time=0.050..0.061 rows=20.00 loops=1)
+               Hash Cond: (r.movie_id = m.id)
+               Buffers: shared hit=3
+               ->  Seq Scan on ratings r  (cost=0.00..21.60 rows=1160 width=18) (actual time=0.011..0.012 rows=20.00 loops=1)
+                     Buffers: shared hit=1
+               ->  Hash  (cost=10.60..10.60 rows=60 width=524) (actual time=0.018..0.018 rows=4.00 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=2
+                     ->  Seq Scan on movies m  (cost=0.00..10.60 rows=60 width=524) (actual time=0.006..0.008 rows=4.00 loops=1)
+                           Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=149
+ Planning Time: 0.455 ms
+ Execution Time: 0.348 ms
+(22 rows)
+
+===== EXPERIMENT 4: Index usage statistics =====
+    table_name    |                 index_name                  | scans 
+------------------+---------------------------------------------+-------
+ movies           | movies_pkey                                 |   157
+ users            | users_pkey                                  |    78
+ users            | users_username_key                          |    72
+ ratings          | ratings_user_id_movie_id_key                |    60
+ reviews          | reviews_user_id_movie_id_key                |    58
+ follows          | follows_follower_id_following_id_key        |    38
+ watch_status     | watch_status_user_id_movie_id_key           |    34
+ collections      | collections_user_id_name_key                |    32
+ movie_tags       | movie_tags_pkey                             |    26
+ review_likes     | review_likes_user_id_review_id_key          |    26
+ tags             | tags_name_key                               |    26
+ ratings          | idx_ratings_user_time                       |    24
+ reviews          | idx_reviews_user_time                       |    23
+ follows          | idx_follow_following                        |    22
+ ratings          | idx_ratings_movie                           |    20
+ reviews          | reviews_pkey                                |    18
+ tags             | tags_pkey                                   |    13
+ collection_items | collection_items_collection_id_movie_id_key |    12
+ review_likes     | idx_likes_review                            |    10
+ collections      | collections_pkey                            |     8
+ reviews          | idx_reviews_movie                           |     8
+ movies           | movies_source_id_key                        |     8
+ follows          | follows_pkey                                |     4
+ movie_tags       | idx_movie_tags_tag                          |     4
+ review_likes     | review_likes_pkey                           |     4
+ collection_items | collection_items_pkey                       |     0
+ collection_items | idx_collection_items_movie                  |     0
+ movies           | idx_movies_title                            |     0
+ movies           | idx_movies_year                             |     0
+ watch_status     | idx_watch_movie                             |     0
+ ratings          | ratings_pkey                                |     0
+ watch_status     | watch_status_pkey                           |     0
+(32 rows)
+
+===== EXPERIMENT 5: Database storage =====
+    table_name    | total_size 
+------------------+------------
+ movies           | 136 kB
+ users            | 80 kB
+ reviews          | 80 kB
+ ratings          | 72 kB
+ collection_items | 64 kB
+ watch_status     | 56 kB
+ follows          | 56 kB
+ review_likes     | 56 kB
+ collections      | 48 kB
+ tags             | 40 kB
+ movie_tags       | 40 kB
+(11 rows)
+

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>发现社区用户</h1>
+{% for u in users %}
+<div class="panel">
+<a href="/user/{{ u.id }}">{{ u.nickname }}</a>
+<p>@{{ u.username }}</p>
+</div>
+{% else %}
+<p>暂无注册用户。</p>
+{% endfor %}
+{% endblock %}

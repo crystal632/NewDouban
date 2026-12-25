@@ -1,0 +1,7 @@
+                 List of views
+ Schema |        Name        | Type |   Owner   
+--------+--------------------+------+-----------
+ public | movie_rating_stats | view | newdouban
+ public | review_like_stats  | view | newdouban
+(2 rows)
+

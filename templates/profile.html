@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+<h1>{{ user.nickname }}</h1>
+<p>@{{ user.username }}</p>
+<p>注册时间：{{ user.created_at }}</p>
+<p>关注 {{ following|length }} · 粉丝 {{ followers|length }}</p>
+
+{% if session.get('user_id') and session.get('user_id') != user.id %}
+<form method="post" action="/user/{{ user.id }}/follow"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<button name="action" value="{{ 'unfollow' if followed else 'follow' }}">
+{{ '取消关注' if followed else '关注用户' }}
+</button>
+</form>
+{% endif %}
+</div>
+
+<div class="panel">
+<h2>关注列表</h2>
+{% for u in following %}
+<a href="/user/{{ u.id }}">{{ u.nickname }}</a>
+{% else %}暂无关注{% endfor %}
+
+<h2>粉丝列表</h2>
+{% for u in followers %}
+<a href="/user/{{ u.id }}">{{ u.nickname }}</a>
+{% else %}暂无粉丝{% endfor %}
+</div>
+
+<div class="panel">
+<h2>观影记录</h2>
+{% for w in statuses %}
+<p><a href="/movie/{{ w.movie_id }}">{{ w.title }}</a>
+· {{ {'want_to_watch':'想看','watching':'在看','watched':'看过'}[w.status] }}</p>
+{% else %}<p>暂无记录</p>{% endfor %}
+</div>
+
+<div class="panel">
+<h2>电影评分</h2>
+{% for r in ratings %}
+<p><a href="/movie/{{ r.movie_id }}">{{ r.title }}</a>
+· {{ r.rating }} 星</p>
+{% else %}<p>暂无评分</p>{% endfor %}
+</div>
+
+<div class="panel">
+<h2>电影短评</h2>
+{% for r in reviews %}
+<h3><a href="/movie/{{ r.movie_id }}">{{ r.title }}</a></h3>
+<p>{{ r.content }}</p>
+{% else %}<p>暂无短评</p>{% endfor %}
+</div>
+{% endblock %}

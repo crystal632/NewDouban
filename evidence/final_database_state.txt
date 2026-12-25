@@ -1,0 +1,12 @@
+collection_items          0
+collections               0
+follows                   0
+movie_tags                11
+movies                    4
+ratings                   20
+review_likes              0
+reviews                   20
+tags                      7
+users                     20
+watch_status              0
+DATABASE INSPECTION COMPLETE

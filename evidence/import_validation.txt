@@ -1,0 +1,8 @@
+{'title': '霸王别姬', 'release_year': 1993, 'source_rating': Decimal('9.6'), 'average_rating': Decimal('4.80'), 'rating_count': 5, 'review_count': 5}
+{'title': '千与千寻 千と千尋の神隠し', 'release_year': 2001, 'source_rating': Decimal('9.4'), 'average_rating': Decimal('4.80'), 'rating_count': 5, 'review_count': 5}
+{'title': '肖申克的救赎 The Shawshank Redemption', 'release_year': 1994, 'source_rating': Decimal('9.7'), 'average_rating': Decimal('5.00'), 'rating_count': 5, 'review_count': 5}
+{'title': '泰坦尼克号 Titanic', 'release_year': 1997, 'source_rating': Decimal('9.5'), 'average_rating': Decimal('5.00'), 'rating_count': 5, 'review_count': 5}
+========================================
+MOVIES: 4
+REVIEWS: 20
+DATA VALIDATION PASSED

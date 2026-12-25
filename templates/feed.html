@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>我的关注动态</h1>
+{% for a in activities %}
+<div class="panel">
+<strong>{{ a.nickname }}</strong>
+{{ a.kind }}了
+<a href="/movie/{{ a.movie_id }}">{{ a.title }}</a>
+<p>{{ a.content }}{% if a.kind == '评分' %} 星{% endif %}</p>
+<small>{{ a.updated_at }}</small>
+</div>
+{% else %}
+<p>暂无动态，先去关注其他用户吧。</p>
+<a href="/users">发现用户</a>
+{% endfor %}
+{% endblock %}

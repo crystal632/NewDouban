@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="section-heading">
+    <span class="eyebrow">PERSONAL DISCOVERY / 02</span>
+    <h1>发现你的下一部电影</h1>
+    <p>基于用户评分与电影标签的可解释推荐</p>
+</div>
+
+<div class="panel">
+    <h2>你的兴趣画像</h2>
+    {% if preferences %}
+    <div class="tags">
+        {% for p in preferences %}
+        <a href="/?tag={{ p.name }}">
+            {{ p.name }} · 权重 {{ p.weight }}
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>暂时没有足够的高分观影记录，
+       当前为你展示高评分电影。</p>
+    {% endif %}
+</div>
+
+<div class="movie-grid">
+{% for m in movies %}
+<article class="movie-card">
+    <div class="poster">
+        <span>🎬</span>
+        <strong>{{ m.title }}</strong>
+    </div>
+    <h3>{{ m.title }}</h3>
+    <p>{{ m.release_year }} · {{ m.director }}</p>
+    <p class="rating">★ {{ m.average_rating }}/5</p>
+
+    <div class="recommend-reason">
+    {% if m.match_score > 0 %}
+        <strong>推荐理由</strong>
+        <p>符合你的兴趣：{{ m.matched_tags }}</p>
+        <small>标签匹配权重：{{ m.match_score }}</small>
+    {% else %}
+        <p>基于电影平均评分与评分人数推荐。</p>
+    {% endif %}
+    </div>
+
+    <a class="button" href="/movie/{{ m.id }}">查看电影</a>
+</article>
+{% else %}
+<div class="panel">
+    暂无未观看的候选电影。
+</div>
+{% endfor %}
+</div>
+
+<div class="panel">
+    <h2>推荐算法原理</h2>
+    <p>提取用户四星及以上评分电影的类型标签，
+       根据标签出现次数建立兴趣权重。</p>
+    <p>对候选电影计算匹配标签权重之和，
+       排除已评分及已标记看过的电影，
+       再结合电影平均评分排序。</p>
+    <small>本系统采用可解释的规则推荐，
+           不涉及大模型调用或机器学习训练。</small>
+</div>
+
+{% endblock %}

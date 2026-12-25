@@ -1,0 +1,12 @@
+IMPORTED: 霸王别姬
+IMPORTED: 千与千寻 千と千尋の神隠し
+IMPORTED: 肖申克的救赎 The Shawshank Redemption
+IMPORTED: 泰坦尼克号 Titanic
+========================================
+movies : 4
+tags : 7
+movie_tags : 11
+users : 20
+reviews : 20
+ratings : 20
+IMPORT SUCCESS
